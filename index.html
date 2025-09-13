@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nyasha's Scripture Notebook</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(247, 200, 200, 0.95);
+            display: flex;
+            justify-content: center;
+            padding: 15px 10px;
+            gap: 25px;
+            font-weight: 500;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #f7c8c8;
+        }
+
+        nav a {
+            color: #333;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #d94f4f;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background: rgba(255, 245, 240, 0.95);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.15);
+            margin-bottom: 40px;
+            animation: slideUp 1.5s ease-out;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .section h2 {
+            color: #d94f4f;
+            margin-bottom: 20px;
+        }
+
+        .section p,
+        .section ul {
+            margin-bottom: 20px;
+            line-height: 1.7;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .section p::before,
+        .section li::before {
+            content: "\f4d6";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: #f7c8c8;
+            font-size: 1.2rem;
+        }
+
+        .links a {
+            display: block;
+            color: #d94f4f;
+            margin-bottom: 10px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Guestbook */
+        .guestbook form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .guestbook input,
+        .guestbook textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .guestbook button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #d94f4f;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .guestbook button:hover {
+            background-color: #b53b3b;
+        }
+
+        .entries {
+            margin-top: 25px;
+        }
+
+        .entry {
+            background: #fff5f0;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            animation: fadeInEntry 0.8s ease-in-out;
+        }
+
+        .entry span {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(247, 200, 200, 0.95);
+            color: white;
+            border-top: 2px solid #f7c8c8;
+        }
+
+        @media(max-width:600px) {
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            header {
+                font-size: 1.6rem;
+                padding: 50px 10px;
+            }
+
+            main {
+                margin: 30px auto;
+            }
+
+            .section p,
+            .section ul {
+                padding-left: 25px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInEntry {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#reflection">My Reflection</a>
+        <a href="#grace-study">Grace Study</a>
+        <a href="#hope-study">Hope in Christ</a>
+        <a href="#resources">Resources</a>
+        <a href="#guestbook">Guestbook</a>
+    </nav>
+
+    <header>
+        Nyasha's Scripture Notebook
+    </header>
+
+    <main>
+        <!-- Reflection Section -->
+        <div id="reflection" class="section">
+            <h2>Why I Need the Savior's Grace</h2>
+            <p>I need the Savior’s grace every single day because I know that, no matter how much effort I put in, I am
+                not perfect and I make mistakes. Grace reminds me that I am never alone and that Jesus’ love is always
+                there to lift me up when I stumble.</p>
+            <p>Right now, I am in a season of waiting and searching for a job. It can be frustrating when opportunities
+                don’t seem to come, and sometimes I feel discouraged. But I trust that God has a plan for me. I believe
+                that through His grace, I will find a better job—one that is meant for me.</p>
+            <p>Grace also gives me strength to keep going when things feel hard. It teaches me patience, faith, and
+                hope, reminding me that my value isn’t only in my achievements or how quickly things happen. Even when I
+                feel weak or uncertain, I can rely on the Savior’s grace to guide me, comfort me, and help me make the
+                right choices. It encourages me to keep trying, to stay positive, and to serve others while I wait,
+                knowing that His timing is perfect.</p>
+        </div>
+
+        <!-- Grace Study Section -->
+        <div id="grace-study" class="section">
+            <h2>The Savior’s Gift of Grace</h2>
+            <p>We are saved by grace, not by works alone. As President Russell M. Nelson said, “There has never been a
+                time in the history of the world when knowledge of our Savior is more personally vital and relevant to
+                every human soul.”</p>
+            <ul>
+                <li>Sakura feels that she is constantly falling short and is not good enough to deserve the Lord’s help.
+                </li>
+                <li>Tobias believes that before he can receive the Lord’s help to overcome his struggles, he must first
+                    do everything he can to overcome them.</li>
+                <li>Elena believes her own efforts are insignificant compared to Jesus Christ’s redeeming grace.</li>
+            </ul>
+            <div class="links">
+                <a href="https://www.churchofjesuschrist.org/study/liahona/2021/11/pure-truth-pure-doctrine-and-pure-revelation?lang=eng"
+                    target="_blank">Pure Truth, Pure Doctrine, and Pure Revelation – Liahona</a>
+                <a href="https://www.churchofjesuschrist.org/study/general-conference/2009/10/mrs-patton-the-story-continues?lang=eng"
+                    target="_blank">Mrs. Patton—the Story Continues</a>
+                <a href="https://www.churchofjesuschrist.org/study/manual/lesson-18-receiving-the-saviors-divine-gift-of-grace?lang=eng"
+                    target="_blank">Study Lesson 18: Receiving the Savior’s Divine Gift of Grace</a>
+            </div>
+        </div>
+
+        <!-- Hope Study Section -->
+        <div id="hope-study" class="section">
+            <h2>Jesus Christ's Victory over Death</h2>
+            <p>Belief in Jesus Christ and His resurrection brings hope and peace. Even in the hardest times, knowing He
+                has conquered death reassures me that God’s plan is perfect, and I can trust Him in all things.</p>
+            <div class="links">
+                <a href="https://www.churchofjesuschrist.org/study/manual/lesson-17-finding-hope-in-jesus-christs-victory-over-death?lang=eng"
+                    target="_blank">Study Lesson 17: Finding Hope in Jesus Christ’s Victory over Death</a>
+            </div>
+        </div>
+
+        <!-- Resources Section -->
+        <div id="resources" class="section">
+            <h2>Resources for Study & Reflection</h2>
+            <ul>
+                <li>Prepare to learn by listening to a hymn or song to invite the Spirit.</li>
+                <li>Create notes in the Gospel Library to record your thoughts and impressions.</li>
+                <li>Begin each study session with prayer to invite guidance and inspiration.</li>
+            </ul>
+        </div>
+
+        <!-- Guestbook Section -->
+        <div id="guestbook" class="section guestbook">
+            <h2>Guestbook: Leave a Reflection or Note</h2>
+            <form id="guestForm">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <textarea id="message" placeholder="Your Reflection or Note..." rows="4" required></textarea>
+                <button type="submit">Submit</button>
+            </form>
+            <div class="entries" id="entries"></div>
+        </div>
+        <!-- Add this section just below the guestbook in <main> -->
+
+        <div id="share" class="section">
+            <h2>Share This Page</h2>
+            <p>Spread the message! Share my scripture notebook with friends and family:</p>
+            <div class="share-buttons">
+                <a href="mailto:?subject=Check out Nyasha's Scripture Notebook&body=Take a look at this amazing notebook: "
+                    target="_blank" class="share-btn"><i class="fa-solid fa-envelope"></i> Email</a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u=" target="_blank" class="share-btn"><i
+                        class="fab fa-facebook"></i> Facebook</a>
+                <a href="https://twitter.com/intent/tweet?url=&text=Check out Nyasha's Scripture Notebook!"
+                    target="_blank" class="share-btn"><i class="fab fa-twitter"></i> Twitter</a>
+                <a href="https://wa.me/?text=Check out Nyasha's Scripture Notebook: " target="_blank"
+                    class="share-btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            </div>
+        </div>
+
+        <!-- Add these styles to your <style> block -->
+        <style>
+            .share-buttons {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 15px;
+                margin-top: 15px;
+            }
+
+            .share-btn {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 15px;
+                border-radius: 8px;
+                background-color: #d94f4f;
+                color: white;
+                text-decoration: none;
+                font-weight: 500;
+                transition: background 0.3s;
+            }
+
+            .share-btn:hover {
+                background-color: #b53b3b;
+            }
+
+            .share-btn i {
+                font-size: 1.1rem;
+            }
+        </style>
+
+
+    </main>
+    <!-- Share Section -->
+    <div id="share" class="section">
+        <h2>Share This Page</h2>
+        <p>Spread the message! Share my scripture notebook with friends and family:</p>
+        <div class="share-buttons">
+            <a id="share-email" href="#" class="share-btn"><i class="fa-solid fa-envelope"></i> Email</a>
+            <a id="share-facebook" href="#" class="share-btn"><i class="fab fa-facebook"></i> Facebook</a>
+            <a id="share-twitter" href="#" class="share-btn"><i class="fab fa-twitter"></i> Twitter</a>
+            <a id="share-whatsapp" href="#" class="share-btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+    </div>
+    <footer>
+
+        <i class="fa-solid fa-heart"></i> Nyasha's Scripture Notebook © 2025
+    </footer>
+
+    <script>
+        // Guestbook functionality
+        const form = document.getElementById('guestForm');
+        const entriesDiv = document.getElementById('entries');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const message = document.getElementById('message').value;
+            const timestamp = new Date().toLocaleString();
+
+            const entryDiv = document.createElement('div');
+            entryDiv.classList.add('entry');
+            entryDiv.innerHTML = `<strong>${name}</strong> <span>(${timestamp})</span><p>${message}</p>`;
+
+            entriesDiv.prepend(entryDiv);
+
+            form.reset();
+        });
+    </script>
+    <script>
+        const pageUrl = encodeURIComponent(window.location.href);
+        const pageTitle = encodeURIComponent("Check out Nyasha's Scripture Notebook!");
+
+        document.getElementById("share-email").href =
+            `mailto:?subject=${pageTitle}&body=Take a look at this amazing notebook: ${pageUrl}`;
+
+        document.getElementById("share-facebook").href =
+            `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`;
+
+        document.getElementById("share-twitter").href =
+            `https://twitter.com/intent/tweet?url=${pageUrl}&text=${pageTitle}`;
+
+        document.getElementById("share-whatsapp").href =
+            `https://wa.me/?text=${pageTitle} ${pageUrl}`;
+    </script>
+
+</body>
+
+</html>
